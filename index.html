@@ -683,6 +683,17 @@ html[dir="rtl"] .ec-icon{transform:perspective(700px) rotateY(10deg)}
 .ec-card .ec-p{font-size:clamp(.96rem,1.45vw,1.1rem)}
 .ec-card .ec-icon{width:clamp(130px,16vw,180px)}
 .ec-card .mm-go{display:inline-block;margin-top:18px}
+
+/* ===== v33: quick links option B (spotlight + 3D tilt) ===== */
+.ql-b .ql{position:relative;overflow:hidden;isolation:isolate;--mx:50%;--my:-30%}
+.ql-b .ql::before{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--mx) var(--my),rgba(80,208,224,.22),transparent 60%);z-index:-1;pointer-events:none}
+.ql-b .ql:hover{border-color:rgba(80,208,224,.45)}
+.ql-b .ql.tilting{transition:transform .25s ease,border-color .25s,opacity .9s ease!important;transition-delay:0s!important}
+.ql-b .ql .go{display:inline-block;animation:qlNudge 1.8s ease-in-out infinite}
+@keyframes qlNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+html[dir="ltr"] .ql-b .ql .go{animation-name:qlNudgeL}
+@keyframes qlNudgeL{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.ql-b .ql .go{animation:none}}
 </style>
 </head>
 <body>
@@ -892,7 +903,7 @@ html[dir="rtl"] .ec-icon{transform:perspective(700px) rotateY(10deg)}
   <div class="wrap rv">
     <h2 class="disp" style="font-size:clamp(1.7rem,4.6vw,2.6rem)"><span class="ar">اتفرج على اللي <span class="boxed boxed-s">يهمك</span></span><span class="en">Jump to what <span class="boxed boxed-s">matters</span></span></h2>
     <p class="sec-lead" style="margin-bottom:30px"><span class="ar">كل قسم في صفحة لوحده — اختار من هنا أو من المنيو فوق.</span><span class="en">Every section is its own page — pick one here or from the menu above.</span></p>
-    <div class="ql-grid fly">
+    <div class="ql-grid fly ql-b">
       <a class="ql" href="#about"><h3><span class="ar">عني</span><span class="en">About me</span></h3><p><span class="ar">مين أنا وإيه خلفيتي من 2015 لدلوقتي</span><span class="en">Who I am and my journey since 2015</span></p><span class="go"><span class="ar">←</span><span class="en">→</span></span></a>
       <a class="ql" href="#skills"><h3><span class="ar">مهاراتي</span><span class="en">Skills</span></h3><p><span class="ar">الخبرات الأساسية والتولز والتعلم المستمر</span><span class="en">Core expertise, tools and continuous learning</span></p><span class="go"><span class="ar">←</span><span class="en">→</span></span></a>
       <a class="ql" href="#experience"><h3><span class="ar">خبرتي العملية</span><span class="en">Experience</span></h3><p><span class="ar">رحلتي الوظيفية بالتفصيل</span><span class="en">My career path in detail</span></p><span class="go"><span class="ar">←</span><span class="en">→</span></span></a>
@@ -1585,6 +1596,39 @@ html[dir="rtl"] .ec-icon{transform:perspective(700px) rotateY(10deg)}
 
   showView();
   hLayout(); hTick();
+})();
+</script>
+
+<script>
+(function(){
+  var g=document.querySelector('.ql-b'); if(!g) return;
+  var cards=[].slice.call(g.querySelectorAll('.ql'));
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if(reduce) return;
+  cards.forEach(function(c){
+    if(!fine) return;
+    var t;
+    c.addEventListener('pointerenter',function(){clearTimeout(t);c.classList.add('tilting');c._hover=true;});
+    c.addEventListener('pointermove',function(e){
+      if(!c.classList.contains('in')) return;
+      var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+      c.style.transform='perspective(700px) rotateX('+((y/r.height-.5)*-9).toFixed(2)+'deg) rotateY('+((x/r.width-.5)*9).toFixed(2)+'deg) translateY(-3px)';
+    });
+    c.addEventListener('pointerleave',function(){c._hover=false;c.style.transform='';t=setTimeout(function(){c.classList.remove('tilting');},300);});
+  });
+  function loop(ts){
+    var r=g.getBoundingClientRect();
+    if(r.bottom>0&&r.top<innerHeight){
+      var s0=ts/1000;
+      cards.forEach(function(c,i){ if(c._hover) return; var s=s0+i*1.1;
+        c.style.setProperty('--mx',(50+38*Math.sin(s*.8)).toFixed(1)+'%');
+        c.style.setProperty('--my',(50+40*Math.cos(s*.6)).toFixed(1)+'%'); });
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
