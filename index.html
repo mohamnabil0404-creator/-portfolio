@@ -740,9 +740,16 @@ html[dir="ltr"] .ql-b .ql .go{animation-name:qlNudgeL}
 }
 html[lang="ar"] .cover .big .ar{font-family:'Almarai',sans-serif;font-weight:800;text-transform:none;direction:rtl;line-height:1.15}
 .cs-sec p b.fig{color:var(--cyan);font-weight:800}
+
+/* v61: interactive background (bg.js) */
+#bgHero{position:absolute;top:0;inset-inline:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(24,120,200,.78) 0%,rgba(12,76,150,.5) 34%,rgba(5,20,40,.25) 66%,transparent 100%)}
+#fx{opacity:1}
+#view-home .hero{background:none}
+#view-home .hero .blob{opacity:.35}
 </style>
 </head>
 <body>
+<div id="bgHero" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <nav>
@@ -1497,37 +1504,6 @@ html[lang="ar"] .cover .big .ar{font-family:'Almarai',sans-serif;font-weight:800
     stags.forEach(function(el){sio.observe(el);});
   } else { stags.forEach(function(el){el.classList.add('in');}); }
 
-  /* ambient particles */
-  (function(){
-    if(reduceM)return;
-    var cv=document.getElementById('fx');
-    if(!cv||!cv.getContext)return;
-    var cx=cv.getContext('2d'),W,H,ps=[],N=55;
-    function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
-    size();addEventListener('resize',size);
-    for(var i=0;i<N;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.6});
-    function tick(){
-      if(document.hidden){requestAnimationFrame(tick);return;}
-      cx.clearRect(0,0,W,H);
-      for(var i=0;i<N;i++){
-        var p=ps[i];
-        p.x+=p.vx;p.y+=p.vy;
-        if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
-        cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);
-        cx.fillStyle='rgba(80,208,224,.45)';cx.fill();
-      }
-      for(var a=0;a<N;a++)for(var b=a+1;b<N;b++){
-        var dx=ps[a].x-ps[b].x,dy=ps[a].y-ps[b].y,d=dx*dx+dy*dy;
-        if(d<12000){
-          cx.beginPath();cx.moveTo(ps[a].x,ps[a].y);cx.lineTo(ps[b].x,ps[b].y);
-          cx.strokeStyle='rgba(32,128,192,'+(0.14*(1-d/12000))+')';cx.lineWidth=1;cx.stroke();
-        }
-      }
-      requestAnimationFrame(tick);
-    }
-    tick();
-  })();
-
   /* chips mouse parallax */
   (function(){
     if(reduceM)return;
@@ -1698,5 +1674,6 @@ html[lang="ar"] .cover .big .ar{font-family:'Almarai',sans-serif;font-weight:800
   requestAnimationFrame(loop);
 })();
 </script>
+<script src="bg.js?v=61"></script>
 </body>
 </html>
