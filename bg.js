@@ -1,4 +1,4 @@
-/* Interactive background for Mohamed Nabil's portfolio (v61).
+/* Interactive background for Mohamed Nabil's portfolio (v62).
    Home page: terrain, a growth landscape that rises under the pointer and as you scroll.
    Inner pages: journey, scattered visitors that become one stream as you scroll.
    It steps back behind text, and lowers its own detail on slow phones. */
@@ -7,7 +7,7 @@
   var W,H,D,small, mode='', next='', fade=0, t=0, last=0;
   var P={x:0,y:0,tx:0,ty:0,on:0,seen:0}, pulses=[];
   var sc=scrollY, sv=0, prog=0, docH=1, measured=0;
-  var level=0, slow=0, ticks=0, hard=0, calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  var level=0, slow=0, ticks=0, hard=0;
   var home=document.getElementById('view-home'), hero=document.querySelector('.hero'), glow=document.getElementById('bgHero');
 
   function clamp(v,a,b){return v<a?a:v>b?b:v;}
@@ -57,7 +57,7 @@
         if(p.y<-30){p.y=H+16;}
         paths[p.e<.12?0:p.e<.38?1:p.e<.7?2:3].push(p);
       }
-      var col=['rgba(98,176,222,.62)','rgba(64,176,216,.7)','rgba(80,208,224,.88)','rgba(196,248,255,1)'],w=[1.3,1.6,2,2.5];
+      var col=['rgba(98,186,232,.85)','rgba(70,190,230,.9)','rgba(80,208,224,.88)','rgba(196,248,255,1)'],w=[1.9,2.2,2.6,3.1];
       cx.lineCap='round';
       for(b=0;b<4;b++){
         cx.beginPath();
@@ -99,7 +99,7 @@
           if(j)cx.lineTo(sx,sy);else cx.moveTo(sx,sy);
           if(bump>.3||h>1.05)hot.push(sx,sy,Math.min(1,Math.max(bump,h-.6)));
         }
-        cx.globalAlpha=al*.72;cx.strokeStyle=small?T.c[i]:T.g;cx.lineWidth=mix(1.5,.8,(d-1)/(far-1));cx.stroke();
+        cx.globalAlpha=Math.min(1,al*1.05);cx.strokeStyle=small?T.c[i]:T.g;cx.lineWidth=mix(2.1,1,(d-1)/(far-1));cx.stroke();
       }
       cx.globalAlpha=1;cx.beginPath();
       for(i=0;i<hot.length;i+=3){var r=1+hot[i+2]*1.9;cx.moveTo(hot[i]+r,hot[i+1]);cx.arc(hot[i],hot[i+1],r,0,6.283);}
@@ -124,7 +124,7 @@
 
   function frame(now){
     requestAnimationFrame(frame);
-    if(document.hidden||(calm&&calm.matches)){last=now;return;}
+    if(document.hidden){last=now;return;}
     var gap=now-last,dt=clamp(gap/16.67,.2,3);last=now;t+=dt/60;
     /* slow phone: after two slow stretches in a row (under 45 fps), draw less */
     if(gap<200){ticks++;slow+=gap;if(ticks===100){hard=slow/ticks>22?hard+1:0;if(hard>1&&level<2){level++;hard=0;size();}ticks=0;slow=0;}}

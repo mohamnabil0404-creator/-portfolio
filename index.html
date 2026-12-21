@@ -746,6 +746,14 @@ html[lang="ar"] .cover .big .ar{font-family:'Almarai',sans-serif;font-weight:800
 #fx{opacity:1}
 #view-home .hero{background:none}
 #view-home .hero .blob{opacity:.35}
+
+/* v62: larger portrait at the top of the home page */
+#view-home .hero{padding-top:26px}
+#view-home .avatar-zone{width:184px;height:184px;margin-bottom:4px}
+#view-home .halo{inset:-26px;opacity:.5}
+#view-home .hero-script{margin-top:4px}
+@media (min-width:701px) and (max-width:1150px){#view-home .fchip.c3{top:13%;inset-inline-start:12%}}
+@media (max-width:700px){#view-home .hero{padding-top:20px}#view-home .avatar-zone{width:156px;height:156px}}
 </style>
 </head>
 <body>
@@ -1674,6 +1682,6 @@ html[lang="ar"] .cover .big .ar{font-family:'Almarai',sans-serif;font-weight:800
   requestAnimationFrame(loop);
 })();
 </script>
-<script src="bg.js?v=61"></script>
+<script src="bg.js?v=62"></script>
 </body>
 </html>
